@@ -90,6 +90,11 @@ resource "aws_cloudfront_response_headers_policy" "website" {
       override     = true
     }
 
+    content_security_policy {
+      content_security_policy = local.csp
+      override                = true
+    }
+
     referrer_policy {
       referrer_policy = "strict-origin-when-cross-origin"
       override        = true
@@ -104,11 +109,6 @@ resource "aws_cloudfront_response_headers_policy" "website" {
   }
 
   custom_headers_config {
-    items {
-      header   = "Content-Security-Policy-Report-Only"
-      value    = local.csp
-      override = true
-    }
     items {
       header   = "Permissions-Policy"
       value    = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
