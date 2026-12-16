@@ -76,6 +76,7 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
           aws-region: us-east-1
+          mask-aws-account-id: true          # don't leak the account ID in the PR comment
 
       - uses: hashicorp/setup-terraform@v4
         with:
