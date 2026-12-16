@@ -69,7 +69,7 @@ data "aws_iam_policy_document" "terraform_plan" {
 
   statement {
     sid       = "ManageStateLock"
-    actions   = ["s3:PutObject", "s3:DeleteObject"]
+    actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
     resources = ["${aws_s3_bucket.tfstate.arn}/site/terraform.tfstate.tflock"]
   }
 }
