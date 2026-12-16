@@ -57,13 +57,57 @@ jobs:
       - name: Lint
         run: tflint --format compact         # catches unused variables and other smells
 
+  plan:
+    needs: [changes, checks]            # only plan code that passed fmt/validate/lint
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    permissions:                        # job-level permissions REPLACE the workflow-level ones
+      id-token: write                   # ask GitHub for an OIDC token
+      contents: read
+      pull-requests: write              # post the plan as a PR comment
+    defaults:
+      run:
+        working-directory: infra/site   # CI only plans site; bootstrap stays manual
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "~1.17.0"
+
+      - name: Init
+        run: terraform init -input=false
+
+      - name: Plan
+        run: terraform plan -input=false -no-color -lock-timeout=60s -out=tfplan
+
+      - name: Comment plan on PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT_ID"
+          {
+            echo "### Terraform plan: \`infra/site\`"
+            echo '```'
+            terraform show -no-color tfplan | sed "s/$ACCOUNT_ID/<account-id>/g"
+            echo '```'
+          } > plan.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file plan.md --edit-last --create-if-none
+
   result:
     name: Terraform CI result
     runs-on: ubuntu-latest
-    needs: [changes, checks]
+    needs: [changes, checks, plan]
     if: always()
     steps:
-      - name: Fail if checks failed
-        if: needs.checks.result == 'failure' || needs.checks.result == 'cancelled'
+      - name: Fail if any job failed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
         run: exit 1
       - run: echo "Terraform CI passed (checks result was ${{ needs.checks.result }})"
