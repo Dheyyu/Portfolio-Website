@@ -15,3 +15,9 @@ variable "site_bucket_name" {
   type        = string
   default     = "oladayo-portfolio-website"
 }
+
+variable "cloudfront_distribution_id" {
+  description = "CloudFront distribution the deploy role may invalidate"
+  type        = string
+  default     = "EUBCKS1W0ZUM7"
+}

@@ -1,60 +1,17 @@
-# Look up the shared provider created in infra/bootstrap (read-only)
-data "aws_iam_openid_connect_provider" "github" {
-  url = "https://token.actions.githubusercontent.com"
-}
+# The deploy role moved to infra/bootstrap so CI can never edit its own permissions.
+# These blocks drop it from this state WITHOUT deleting the real role.
+removed {
+  from = aws_iam_role.github_deploy
 
-# WHO may assume the deploy role
-data "aws_iam_policy_document" "github_trust" {
-  statement {
-    actions = ["sts:AssumeRoleWithWebIdentity"]
-
-    principals {
-      type        = "Federated"
-      identifiers = [data.aws_iam_openid_connect_provider.github.arn]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "token.actions.githubusercontent.com:aud"
-      values   = ["sts.amazonaws.com"]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:Dheyyu/Portfolio-Website:ref:refs/heads/main"]
-    }
+  lifecycle {
+    destroy = false
   }
 }
 
-resource "aws_iam_role" "github_deploy" {
-  name               = "${var.site_bucket_name}-github-deploy"
-  assume_role_policy = data.aws_iam_policy_document.github_trust.json
-}
+removed {
+  from = aws_iam_role_policy.github_deploy
 
-# WHAT the deploy role may do
-data "aws_iam_policy_document" "github_deploy" {
-  statement {
-    sid       = "ListSiteBucket"
-    actions   = ["s3:ListBucket"]
-    resources = [aws_s3_bucket.website.arn]
+  lifecycle {
+    destroy = false
   }
-
-  statement {
-    sid       = "WriteSiteObjects"
-    actions   = ["s3:PutObject", "s3:DeleteObject"]
-    resources = ["${aws_s3_bucket.website.arn}/*"]
-  }
-
-  statement {
-    sid       = "InvalidateCache"
-    actions   = ["cloudfront:CreateInvalidation"]
-    resources = [aws_cloudfront_distribution.website.arn]
-  }
-}
-
-resource "aws_iam_role_policy" "github_deploy" {
-  name   = "deploy-site"
-  role   = aws_iam_role.github_deploy.id
-  policy = data.aws_iam_policy_document.github_deploy.json
 }
