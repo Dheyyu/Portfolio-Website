@@ -18,6 +18,7 @@ locals {
 
 resource "aws_cloudfront_distribution" "website" {
   default_root_object = "index.html"
+  comment             = "Portfolio site, managed by Terraform"
   aliases             = [var.domain_name, "www.${var.domain_name}", "*.${var.domain_name}"]
   enabled             = true
   http_version        = "http2"
