@@ -1,4 +1,4 @@
-# WHO may assume the plan role (pull requests only)
+# WHO may assume the plan role: pull requests and the protected main branch
 data "aws_iam_policy_document" "terraform_plan_trust" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
@@ -17,7 +17,7 @@ data "aws_iam_policy_document" "terraform_plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:Dheyyu/Portfolio-Website:pull_request"]
+      values   = ["repo:Dheyyu/Portfolio-Website:pull_request", "repo:Dheyyu/Portfolio-Website:ref:refs/heads/main"]
     }
   }
 }
