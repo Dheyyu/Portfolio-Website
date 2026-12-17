@@ -1,14 +1,3 @@
-# Adopt the existing deploy role from infra/site (remove these import blocks after apply)
-import {
-  to = aws_iam_role.github_deploy
-  id = "oladayo-portfolio-website-github-deploy"
-}
-
-import {
-  to = aws_iam_role_policy.github_deploy
-  id = "oladayo-portfolio-website-github-deploy:deploy-site"
-}
-
 data "aws_caller_identity" "current" {}
 
 # WHO may assume the deploy role: pushes to main only

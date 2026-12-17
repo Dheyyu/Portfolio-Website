@@ -46,16 +46,6 @@ data "aws_iam_policy_document" "terraform_plan" {
   }
 
   statement {
-    sid = "ReadIam"
-    actions = [
-      "iam:GetRole", "iam:GetRolePolicy",
-      "iam:ListRolePolicies", "iam:ListAttachedRolePolicies",
-      "iam:GetOpenIDConnectProvider", "iam:ListOpenIDConnectProviders",
-    ]
-    resources = ["*"]
-  }
-
-  statement {
     sid       = "ListStateBucket"
     actions   = ["s3:ListBucket"]
     resources = [aws_s3_bucket.tfstate.arn]
