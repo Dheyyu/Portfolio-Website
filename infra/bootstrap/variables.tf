@@ -21,3 +21,9 @@ variable "cloudfront_distribution_id" {
   type        = string
   default     = "EUBCKS1W0ZUM7"
 }
+
+variable "domain_name" {
+  description = "Site domain; used to look up its Route 53 zone"
+  type        = string
+  default     = "oladayoayorinde.com"
+}
