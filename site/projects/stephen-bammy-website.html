@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stephen Bammy LLC Website | Oladayo David Ayorinde</title>
+    <meta name="description" content="The Stephen Bammy LLC company website: WordPress on AWS Lightsail with Route 53 DNS, SSL/TLS, backups and monitoring.">
+    <script src="../theme-init.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="../images/personal-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle">
+        <button id="theme-switch" type="button" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html"><span>David</span></a>
+            </div>
+            <nav id="site-nav">
+                <ul>
+                    <li><a href="../index.html#home">Home</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#projects" class="active">Projects</a></li>
+                    <li><a href="../index.html#certifications">Certifications</a></li>
+                    <li><a href="../index.html#education">Education</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="project-page">
+        <div class="container">
+            <a href="../index.html#projects" class="project-back"><i class="fas fa-arrow-left"></i> Back to projects</a>
+
+            <div class="project-hero">
+                <h1>Stephen Bammy LLC Website</h1>
+                <p class="project-subtitle">The public website for Stephen Bammy LLC, a business I support as its part-time IT and cloud administrator. I host and maintain it on AWS.</p>
+                <ul class="project-meta">
+                    <li>2023 – Present</li>
+                    <li>Real business, still in production</li>
+                    <li>Cloud</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://stephenbammy.com/" class="btn btn-sm" target="_blank" rel="noopener"><i class="fas fa-link"></i> Live Site</a>
+                </div>
+            </div>
+
+
+            <div class="project-body">
+                <h2>The setup</h2>
+                <ul>
+                    <li>A managed <strong>WordPress</strong> instance on <strong>AWS Lightsail</strong>, with caching turned on for faster page loads.</li>
+                    <li>The custom domain is connected through <strong>Route 53</strong>, and the site is served over HTTPS with an <strong>SSL/TLS</strong> certificate.</li>
+                    <li>Regular <strong>backups</strong> and <strong>monitoring</strong>, so the site can be restored if something goes wrong.</li>
+                </ul>
+                <h2>Running it</h2>
+                <p>Unlike a class project, this site has real visitors and real clients. I've restored service during outages, and I handle the DNS, certificate and email issues that come with running a company's web presence. The same domain also hosts the company's Microsoft 365 email, which I moved over from AWS WorkMail.</p>
+                <h2>What I learned</h2>
+                <ul>
+                    <li>Keeping a live site up is a different job from building it: backups, renewals and monitoring matter more than the first launch.</li>
+                    <li>DNS sits underneath everything. The website, the certificate and the email all depend on getting it right.</li>
+                </ul>
+
+                <h2>Technologies</h2>
+                <div class="project-tech">
+                        <span>AWS Lightsail</span>
+                        <span>WordPress</span>
+                        <span>Route 53</span>
+                        <span>SSL/TLS</span>
+                        <span>AWS</span>
+                </div>
+            </div>
+
+            <a href="../index.html#projects" class="project-back project-back-bottom"><i class="fas fa-arrow-left"></i> Back to projects</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="../index.html"><span>David</span></a>
+                </div>
+                <div class="footer-nav">
+                    <ul>
+                        <li><a href="../index.html#home">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#experience">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#certifications">Certifications</a></li>
+                        <li><a href="../index.html#education">Education</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Dheyyu" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/david-ayorinde-421ba1236/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://medium.com/@oladayodavid5" class="social-icon" target="_blank" rel="noopener" aria-label="Medium"><i class="fab fa-medium"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Oladayo David Ayorinde🖤 All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../main.js"></script>
+</body>
+</html>

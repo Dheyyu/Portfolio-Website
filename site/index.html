@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oladayo David Ayorinde | Cloud &amp; AI Engineer</title>
+    <title>Oladayo David Ayorinde | Cloud, DevOps &amp; Infrastructure Engineer</title>
+    <meta name="description" content="Oladayo David Ayorinde: Computer Science student at Ball State University building automated, secure cloud infrastructure with AWS, Terraform and GitHub Actions.">
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" href="images/personal-logo.png" type="image/png">
@@ -26,19 +28,20 @@
             <div class="logo">
                 <a href="#home" class="active"><span>David</span></a>
             </div>
-            <nav>
+            <nav id="site-nav">
                 <ul>
                     <li><a href="#home" class="active">Home</a></li>
                     <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#certifications">Certifications</a></li>
                     <li><a href="#education">Education</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
-            <div class="mobile-nav-toggle">
+            <button type="button" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
                 <i class="fas fa-bars"></i>
-            </div>
+            </button>
         </div>
     </header>
 
@@ -47,8 +50,8 @@
         <div class="container">
             <div class="hero-content">
                 <h1 class="animate-on-scroll">Hi, I'm <span class="highlight">Oladayo David Ayorinde</span></h1>
-                <h2 class="animate-on-scroll">Cloud, DevOps &amp; AI Engineer</h2>
-                <p class="animate-on-scroll">Specializing in DevOps, Cloud Solutions &amp; AI Integration</p>
+                <h2 class="animate-on-scroll">Cloud, DevOps &amp; Infrastructure Engineer</h2>
+                <p class="animate-on-scroll">Specializing in DevOps, Cloud &amp; IT Infrastructure, and Identity Management</p>
                 <div class="hero-cta animate-on-scroll">
                     <a href="#projects" class="btn btn-primary">View My Work</a>
                     <a href="#contact" class="btn btn-secondary">Get In Touch</a>
@@ -57,7 +60,7 @@
             <div class="hero-image animate-on-scroll">
                 <div class="tech-stack">
                     <div class="tech-icon"><i class="fab fa-aws"></i></div>
-                    <div class="tech-icon"><i class="fab fa-google"></i></div>
+                    <div class="tech-icon"><i class="fa-solid fa-network-wired"></i></div>
                     <div class="tech-icon"><i class="fab fa-microsoft"></i></div>
                     <div class="tech-icon"><i class="fab fa-docker"></i></div>
                     <div class="tech-icon"><i class="fab fa-linux"></i></div>
@@ -88,94 +91,179 @@
             <div class="about-content">
                 <div class="about-image animate-on-scroll">
                     <div class="image-container">
-                        <img src="images/ghibli-me.jpg" alt="Oladayo David Ayorinde">
+                        <img loading="lazy" decoding="async" src="images/headshot.jpg" alt="Oladayo David Ayorinde" width="480" height="600">
                     </div>
                 </div>
                 <div class="about-text animate-on-scroll">
-                    <h3>Computer Science Student &amp; IT Infrastructure Engineer</h3>
+                    <h3>CS Student Building Secure, Automated Infrastructure</h3>
                     <p>
-                        I'm a Senior at Ball State University pursuing my Bachelor's degree in Computer Science, building upon my Associate's degree from Ivy Tech Community College. With over 3 years of hands-on experience in cloud infrastructure, DevOps practices, and AI integration, I specialize in helping organizations build scalable, efficient, and intelligent systems.
+                        I'm a senior at Ball State University studying Computer Science, graduating in May 2027. Before that I earned my Associate's in Computer Science, Cloud &amp; Infrastructure, at Ivy Tech Community College.
                     </p>
 
                     <p>
-                        Currently interning as an IT Infrastructure Engineer at the Regional Trasnportation Authority (RTA) in Chicago, where I manage Microsoft 365 administration, handle IT support operations, and work on enterprise-level infrastructure. I also serve as the sole IT person for Stephen Bammy LLC, where I've architected and executed a full cloud and productivity stack, including a complete Microsoft 365 migration, AWS infrastructure setup, and DNS management via Route 53.
+                        What I enjoy most is taking systems that work and making them run properly: written as code, deployed automatically, secure by default, and monitored so problems don't go unnoticed. This site is an example. I rebuilt its AWS setup with Terraform and GitHub Actions, going from a public bucket and manual uploads to private storage, zero stored credentials and infrastructure changes that need my approval.
                     </p>
-
 
                     <p>
-                        My skills encompass AWS, GCP, and Azure cloud solutions, CI/CD pipeline development, infrastructure as code, containerization technologies, and Microsoft 365 administration. I bring both academic knowledge and real-world experience to every project, combining theoretical understanding with practical implementation.
+                        I've also done this work on real teams. At the Northern Illinois Transit Authority, I automated device enrollment with PowerShell and managed identities and access in Entra ID and Intune during a live domain migration. At Stephen Bammy LLC, I moved the company's systems to AWS, cutting server costs by 70%, and migrated email and files to Microsoft 365. And for my capstone team's project, sponsored by V2X, I built the CI/CD pipeline and observability.
                     </p>
 
-                    <div class="skills">
-                        <div class="skill-category">
-                            <h4>Cloud Platforms</h4>
-                            <div class="skill-tags">
-                                <span>AWS</span>
-                                <span>Azure</span>
-                                <span>GCP</span>
-                            </div>
-                        </div>
+                    <p>
+                        I'm open to internships and full-time roles in cloud, DevOps, infrastructure and IT.
+                    </p>
+                </div>
+            </div>
 
-                        <div class="skill-category">
-                            <h4>DevOps</h4>
-                            <div class="skill-tags">
-                                <span>CI/CD</span>
-                                <span>Docker</span>
-                                <span>Kubernetes</span>
-                                <span>Linux</span>
-                                <span>Terraform</span>
-                                <span>Jenkins</span>
-                                <span>Infrastructure as Code</span>
-                                <span>GitHub Actions</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h4>Microsoft 365</h4>
-                            <div class="skill-tags">
-                                <span>Microsoft 365 Administration</span>
-                                <span>Azure Entra ID</span>
-                                <span>SharePoint</span>
-                                <span>OneDrive</span>
-                                <span>Microsoft Teams</span>
-                                <span>Defender</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h4>Artificial Intelligence</h4>
-                            <div class="skill-tags">
-                                <span>Azure Foundry</span>
-                                <span>Amazon Bedrock</span>
-                                <span>Amazon Q</span>
-                                <span>Amazon Polly</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h4>Programming Languages</h4>
-                            <div class="skill-tags">
-                                <span>Python</span>
-                                <span>Java</span>
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>C++</span>
-                                <span>JavaScript</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h4>Networking</h4>
-                            <div class="skill-tags">
-                                <span>Route 53</span>
-                                <span>DNS Management</span>
-                                <span>SSL/TLS</span>
-                                <span>ACM</span>
-                            </div>
-                        </div>
-
+            <div class="skills animate-on-scroll">
+                <div class="skill-category">
+                    <h4>Cloud Services</h4>
+                    <div class="skill-tags">
+                        <span>AWS</span>
+                        <span>S3</span>
+                        <span>EC2</span>
+                        <span>IAM</span>
+                        <span>CloudFront</span>
+                        <span>Lambda</span>
+                        <span>Azure</span>
+                        <span>CloudWatch</span>
+                        <span>Route 53</span>
+                        <span>VPC</span>
                     </div>
                 </div>
+
+                <div class="skill-category">
+                    <h4>IaC, CI/CD &amp; Containers</h4>
+                    <div class="skill-tags">
+                        <span>Terraform</span>
+                        <span>OIDC</span>
+                        <span>GitHub Actions</span>
+                        <span>Jenkins</span>
+                        <span>Git</span>
+                        <span>AWS CodePipeline</span>
+                        <span>CodeBuild</span>
+                        <span>Docker &amp; Docker Compose</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Observability &amp; Testing</h4>
+                    <div class="skill-tags">
+                        <span>Grafana</span>
+                        <span>Structured Logging</span>
+                        <span>Loki</span>
+                        <span>Playwright</span>
+                        <span>Smoke Testing</span>
+                        <span>pytest</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Microsoft 365 &amp; Identity</h4>
+                    <div class="skill-tags">
+                        <span>Microsoft 365 Administration</span>
+                        <span>SharePoint</span>
+                        <span>Group Policy</span>
+                        <span>Windows Autopilot</span>
+                        <span>Entra ID</span>
+                        <span>Intune</span>
+                        <span>Exchange</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Programming &amp; Scripting</h4>
+                    <div class="skill-tags">
+                        <span>Python</span>
+                        <span>PowerShell</span>
+                        <span>Bash</span>
+                        <span>JavaScript</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>PostgreSQL</span>
+                        <span>SQL</span>
+                        <span>Java</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Systems &amp; Networking</h4>
+                    <div class="skill-tags">
+                        <span>Linux</span>
+                        <span>DNS</span>
+                        <span>SSL/TLS</span>
+                        <span>TCP/IP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>Experience</h2>
+                <div class="separator"></div>
+            </div>
+            <div class="experience-list">
+                <article class="experience-card animate-on-scroll">
+                    <div class="experience-header">
+                        <div>
+                            <h3>IT &amp; Cloud Administrator (Part-time)</h3>
+                            <p class="experience-company">Stephen Bammy LLC</p>
+                        </div>
+                        <div class="experience-meta">
+                            <span>Jan 2023 – Present</span>
+                            <span>Indianapolis, IN</span>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Run all IT for a seven-person business and the systems its clients rely on, from user accounts and email to the company website.</li>
+                        <li>Led the migration of internal IT systems to AWS, reducing server costs by 70%.</li>
+                        <li>Introduced Microsoft 365 to the company: moved email from AWS WorkMail to Microsoft 365 and Outlook, and files to SharePoint, verifying the domain in Route 53.</li>
+                        <li>Host and maintain the company website on AWS, monitoring it with CloudWatch logs and metrics to keep it 99.9% available, and restored service during outages.</li>
+                        <li>Enforced MFA with Microsoft Authenticator for every user and set up AWS billing alerts to catch unexpected spend.</li>
+                        <li>Resolve day-to-day email, account, DNS, SSL and connectivity issues, and wrote runbooks so repeat problems are fixed faster.</li>
+                    </ul>
+                </article>
+
+                <article class="experience-card animate-on-scroll">
+                    <div class="experience-header">
+                        <div>
+                            <h3>IT Infrastructure Intern</h3>
+                            <p class="experience-company">Northern Illinois Transit Authority (NITA)</p>
+                        </div>
+                        <div class="experience-meta">
+                            <span>May 2026 – Sep 2026</span>
+                            <span>Chicago, IL</span>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Helped enroll and deploy 500+ Lenovo endpoints through Intune and Windows Autopilot, writing PowerShell automation to cut manual provisioning steps.</li>
+                        <li>Resolved a high volume of device, account and access tickets in Freshservice during the live RTA to NITA domain migration.</li>
+                        <li>Managed Entra ID identities, Group Policy and Intune app deployment, following least-privilege access.</li>
+                        <li>Onboarded new users across Microsoft 365, Entra ID and Exchange, including shared mailbox delegation, so they were ready on day one.</li>
+                        <li>Worked with Microsoft Defender and Purview alongside the security team, including helping investigate a phishing email sent to staff.</li>
+                        <li>Wrote standard operating procedures for recurring ticket types so common issues were handled the same way every time.</li>
+                    </ul>
+                </article>
+
+                <article class="experience-card animate-on-scroll">
+                    <div class="experience-header">
+                        <div>
+                            <h3>IT Operations Trainee</h3>
+                            <p class="experience-company">FDM Group</p>
+                        </div>
+                        <div class="experience-meta">
+                            <span>May 2025 – Jun 2025</span>
+                            <span>Remote, USA</span>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Trained full-time in Linux administration as part of FDM's IT operations consultant program: command line, system configuration, service management and troubleshooting.</li>
+                        <li>Wrote shell scripts to automate repeatable administration tasks.</li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
@@ -191,110 +279,142 @@
                 <button class="filter-btn active" data-filter="all" type="button">All</button>
                 <button class="filter-btn" data-filter="cloud" type="button">Cloud</button>
                 <button class="filter-btn" data-filter="devops" type="button">DevOps</button>
-                <button class="filter-btn" data-filter="ai" type="button">AI</button>
             </div>
+            <!-- Cards appear in this order. The first 3 matching cards show; the rest sit behind "Show more" (see initProjects in main.js). -->
             <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card animate-on-scroll" data-category="cloud ai">
+                <!-- V2X Capstone -->
+                <div class="project-card animate-on-scroll" data-category="devops">
                     <div class="project-image">
-                        <img src="images/text-to-speech.png" alt="Project 1">
+                        <img loading="lazy" decoding="async" src="images/v2x-capstone.png" alt="V2X Agentic Project Management Tool capstone">
                     </div>
                     <div class="project-info">
-                        <h3>Text-to-Speech Application</h3>
-                        <p>Developed a serverless Text-to-Speech application leveraging AWS services like Amazon Polly, Lambda, and S3. The application allows users to input text and receive audio output in multiple languages and voices. Infrastructure was provisioned using Terraform, ensuring scalability and high availability through CloudFront and IAM for secure access.</p>
+                        <h3>V2X Agentic Project Management Tool</h3>
+                        <p>A capstone sponsored by V2X: an AI-assisted tool that turns meeting notes into a reviewed project backlog. I owned CI/CD and reliability for our 7-person team, with a pipeline that runs about 1,380 tests on every pull request and a Grafana dashboard for errors and latency.</p>
+                        <div class="project-tech">
+                            <span>GitHub Actions</span>
+                            <span>pytest</span>
+                            <span>Playwright</span>
+                            <span>PostgreSQL</span>
+                            <span>Docker Compose</span>
+                            <span>Grafana</span>
+                            <span>Loki</span>
+                            <span>Python</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="projects/v2x-capstone.html" class="project-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Infrastructure -->
+                <div class="project-card animate-on-scroll" data-category="cloud devops">
+                    <div class="project-image">
+                        <img loading="lazy" decoding="async" src="images/portfolio-website.png" alt="Portfolio website home page">
+                    </div>
+                    <div class="project-info">
+                        <h3>Portfolio Website Infrastructure</h3>
+                        <p>This site. I rebuilt its hand-built AWS setup with Terraform: a private S3 bucket behind CloudFront, security headers that took it from an F to an A+, and GitHub Actions deploys with zero stored credentials and an approval gate for infrastructure changes.</p>
+                        <div class="project-tech">
+                            <span>Terraform</span>
+                            <span>AWS</span>
+                            <span>CloudFront</span>
+                            <span>S3</span>
+                            <span>Route 53</span>
+                            <span>IAM</span>
+                            <span>GitHub Actions</span>
+                            <span>OIDC</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="projects/portfolio-infrastructure.html" class="project-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                            <div class="project-icon-links">
+                                <a href="https://github.com/Dheyyu/Portfolio-Website" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source Code"><i class="fab fa-github"></i></a>
+                                <a href="https://oladayoayorinde.com/" target="_blank" rel="noopener" aria-label="Live site" title="Live Site"><i class="fas fa-link"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text-to-Speech -->
+                <div class="project-card animate-on-scroll" data-category="cloud">
+                    <div class="project-image">
+                        <img loading="lazy" decoding="async" src="images/text-to-speech.png" alt="Text-to-Speech application">
+                    </div>
+                    <div class="project-info">
+                        <h3>Serverless Text-to-Speech</h3>
+                        <p>A serverless app that turns text into speech in multiple languages and voices, using Amazon Polly, Lambda and S3. The whole stack is provisioned with Terraform, so it can be rebuilt or torn down with one command.</p>
                         <div class="project-tech">
                             <span>AWS</span>
                             <span>Terraform</span>
                             <span>Amazon Polly</span>
                             <span>Lambda</span>
-                            <span>S3-Bucket</span>
+                            <span>S3</span>
                             <span>Python</span>
                             <span>CloudFront</span>
                             <span>IAM</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://d8oqlnxgo22k4.cloudfront.net/" class="btn btn-sm" target="_blank"><i class="fas fa-link"></i> LiveDemo</a>
-                            <a href="https://github.com/Dheyyu/Text-to-Speech-Application" class="btn btn-sm" target="_blank"><i class="fab fa-github"></i> SourceCode</a>
-                            <a href="https://medium.com/@oladayodavid5/from-zero-to-serverless-building-a-text-to-speech-application-on-aws-with-terraform-f6daa6b2d337" class="btn btn-sm" target="_blank"><i class="fab fa-medium"></i> Medium</a>
+                            <a href="projects/text-to-speech.html" class="project-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                            <div class="project-icon-links">
+                                <a href="https://d8oqlnxgo22k4.cloudfront.net/" target="_blank" rel="noopener" aria-label="Live demo" title="Live Demo"><i class="fas fa-link"></i></a>
+                                <a href="https://github.com/Dheyyu/Text-to-Speech-Application" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source Code"><i class="fab fa-github"></i></a>
+                                <a href="https://medium.com/@oladayodavid5/from-zero-to-serverless-building-a-text-to-speech-application-on-aws-with-terraform-f6daa6b2d337" target="_blank" rel="noopener" aria-label="Article on Medium" title="Medium Article"><i class="fab fa-medium"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="project-card animate-on-scroll" data-category="devops ai">
+                <!-- CloudMart -->
+                <div class="project-card animate-on-scroll" data-category="devops cloud">
                     <div class="project-image">
-                        <img src="images/cloudmart.jpg" alt="Project 2">
+                        <img loading="lazy" decoding="async" src="images/cloudmart.jpg" alt="CloudMart e-commerce project">
                     </div>
                     <div class="project-info">
-                        <h3>CI/CD Pipeline Automation</h3>
-                        <p>Designed and implemented a fully automated CI/CD pipeline for a company named CloudMart, a cloud-native project that integrates AI, DevOps, and MultiCloud technologies to simulate a modern e-commerce system. Leveraging AWS Services like Lambda, API Gateway, and DynamoDB to build serverless backend functions, while incorporating OpenAI and Amazon Bedrock for intelligent AI agents.</p>
+                        <h3>CloudMart CI/CD Pipeline</h3>
+                        <p>An automated CI/CD pipeline for CloudMart, a cloud-native e-commerce app. CodeBuild builds container images, ECR stores them and CodePipeline deploys each release, with a serverless Lambda, API Gateway and DynamoDB backend.</p>
                         <div class="project-tech">
-                            <span>AWS</span>
-                            <span>AWS CodeBuild</span>
+                            <span>AWS CodePipeline</span>
+                            <span>CodeBuild</span>
                             <span>ECR</span>
-                            <span>Kubernetes</span>
                             <span>Lambda</span>
                             <span>API Gateway</span>
                             <span>DynamoDB</span>
                             <span>EC2</span>
-                            <span>S3 Bucket</span>
-                            <span>AWS CodePipeline</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/Dheyyu/CloudMart" class="btn btn-sm" target="_blank"><i class="fab fa-github"></i> Source Code</a>
+                            <a href="projects/cloudmart.html" class="project-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                            <div class="project-icon-links">
+                                <a href="https://github.com/Dheyyu/CloudMart" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source Code"><i class="fab fa-github"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 3 -->
+                <!-- Stephen Bammy LLC -->
                 <div class="project-card animate-on-scroll" data-category="cloud">
                     <div class="project-image">
-                        <img src="images/portfolio-website.png" alt="Portfolio Website">
-                    </div>
-                    <div class="project-info">
-                        <h3>Personal Portfolio Website</h3>
-                        <p>Designed and deployed a responsive portfolio website using a modern AWS cloud architecture. Implemented static website hosting on S3 with CloudFront distribution for global content delivery and caching. Configured custom domain routing through Route 53 and secured connections with SSL/TLS certificates from AWS Certificate Manager. The infrastructure followed IaC principles for reproducibility and version control, while the frontend leverages responsive design patterns and interactive elements.</p>
-                        <div class="project-tech">
-                            <span>S3 Bucket</span>
-                            <span>CloudFront</span>
-                            <span>Route 53</span>
-                            <span>ACM</span>
-                            <span>HTML</span>
-                            <span>JavaScript</span>
-                            <span>CSS</span>
-                            <span>AWS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://medium.com/@oladayodavid5/deploying-a-portfolio-website-on-aws-with-a-custom-domain-on-route-53-70f1e45710b2" class="btn btn-sm" target="_blank"><i class="fas fa-link"></i> Documentation</a>
-                            <a href="https://oladayoayorinde.com/" class="btn btn-sm" target="_blank"><i class="fas fa-link"></i> Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card animate-on-scroll" data-category="cloud">
-                    <div class="project-image">
-                        <img src="images/stephen-bammy-llc.png" alt="Portfolio Website">
+                        <img loading="lazy" decoding="async" src="images/stephen-bammy-llc.png" alt="Stephen Bammy LLC website">
                     </div>
                     <div class="project-info">
                         <h3>Stephen Bammy LLC Website</h3>
-                        <p>Architected and deployed a professional WordPress website for Stephen Bammy LLC using AWS Lightsail. Configured a fully managed WordPress instance with optimized performance settings and caching mechanisms. Implemented custom domain integration through Route 53 with proper DNS configuration and secured the site with SSL/TLS certificates. Enhanced the website with responsive design elements, custom themes, and SEO optimization while ensuring regular backups and monitoring for maximum uptime and security compliance.</p>
+                        <p>The company website for Stephen Bammy LLC, which I host and maintain on AWS Lightsail with WordPress, Route 53 DNS, SSL/TLS, backups and monitoring.</p>
                         <div class="project-tech">
                             <span>AWS Lightsail</span>
                             <span>WordPress</span>
-                            <span>Route 53</span>
                             <span>Route 53</span>
                             <span>SSL/TLS</span>
                             <span>AWS</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://stephenbammy.com/" class="btn btn-sm" target="_blank"><i class="fas fa-link"></i> Live Demo</a>
+                            <a href="projects/stephen-bammy-website.html" class="project-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                            <div class="project-icon-links">
+                                <a href="https://stephenbammy.com/" target="_blank" rel="noopener" aria-label="Live site" title="Live Site"><i class="fas fa-link"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="section-cta">
-                <a href="#projects" class="btn btn-outline">View All Projects</a>
+                <button type="button" id="projects-toggle" class="btn btn-outline" aria-expanded="false" hidden>Show more projects</button>
             </div>
         </div>
     </section>
@@ -310,7 +430,7 @@
                 <!-- AWS Certified Cloud Practitioner Certification -->
                 <div class="cert-card animate-on-scroll">
                     <div class="cert-img">
-                        <img src="images/certified-cloud-practitioner.png" alt="Certified Cloud Practitioner" class="cert-logo">
+                        <img loading="lazy" decoding="async" src="images/certified-cloud-practitioner.png" alt="Certified Cloud Practitioner" class="cert-logo">
                     </div>
                     <div class="cert-info">
                         <h3>AWS Certified Cloud Practitioner</h3>
@@ -323,7 +443,7 @@
                 <!-- AWS Cloud Quest Certification -->
                 <div class="cert-card animate-on-scroll">
                     <div class="cert-img">
-                        <img src="images/cloud-quest-cloud-practitioner.png" alt="Cloud Quest: Cloud Practitioner" class="cert-logo">
+                        <img loading="lazy" decoding="async" src="images/cloud-quest-cloud-practitioner.png" alt="Cloud Quest: Cloud Practitioner" class="cert-logo">
                     </div>
                     <div class="cert-info">
                         <h3>AWS Cloud Quest: Cloud Practitioner</h3>
@@ -336,7 +456,7 @@
                 <!-- Teacher Scholar Student Certification -->
                 <div class="cert-card animate-on-scroll">
                     <div class="cert-img">
-                        <img src="images/teacher-scholar-certificate.jpeg" alt="Cloud Quest: Cloud Practitioner" class="cert-logo">
+                        <img loading="lazy" decoding="async" src="images/teacher-scholar-certificate.jpeg" alt="Cloud Quest: Cloud Practitioner" class="cert-logo">
                     </div>
                     <div class="cert-info">
                         <h3>Teacher-Scholar Student Researcher </h3>
@@ -349,7 +469,7 @@
                 <!-- Cloud Bootcamp Certification -->
                 <div class="cert-card animate-on-scroll">
                     <div class="cert-img">
-                        <br><br><img src="images/multicloud-devops-and-ai.png" alt="MultiCloud DevOps & AI" class="cert-logo">
+                        <br><br><img loading="lazy" decoding="async" src="images/multicloud-devops-and-ai.png" alt="MultiCloud DevOps & AI" class="cert-logo">
                     </div>
                     <div class="cert-info">
                         <h3><br>MultiCloud DevOps &amp; AI</h3>
@@ -362,7 +482,7 @@
                 <!-- NSLS Certification -->
                 <div class="cert-card animate-on-scroll">
                     <div class="cert-img">
-                        <img src="images/foundations-of-leadership-certificate.png" alt="Foundations of Leadership Certificate" class="cert-logo">
+                        <img loading="lazy" decoding="async" src="images/foundations-of-leadership-certificate.png" alt="Foundations of Leadership Certificate" class="cert-logo">
                     </div>
                     <div class="cert-info">
                         <h3>Foundations of Leadership Certificate</h3>
@@ -386,29 +506,29 @@
                 <!-- Ball State University -->
                 <div class="education-card animate-on-scroll">
                     <div class="education-img">
-                        <img src="images/ball-state-university-logo.png" alt="Ball State University Logo" class="education-logo">
+                        <img loading="lazy" decoding="async" src="images/ball-state-university-logo.png" alt="Ball State University Logo" class="education-logo">
                     </div>
                     <div class="education-info">
                         <h2>Ball State University</h2>
                         <p>Bachelor of Science in Computer Science</p>
-                        <p>GPA: 3.933</p>
+                        <p>GPA: 3.93 · Dean's List</p>
                         <p>Teacher's Research Assistant</p>
                         <p>Affiliations: African Student Association</p>
-                        <span class="education-date">Expected Graduation: August 2027</span>
+                        <span class="education-date">Expected Graduation: May 2027</span>
                     </div>
                 </div>
 
                 <!-- Ivy Tech Community College -->
                 <div class="education-card animate-on-scroll">
                     <div class="education-img">
-                        <img src="images/ivy-tech-community-college-logo.png" alt="Ivy Tech Community College Logo" class="education-logo">
+                        <img loading="lazy" decoding="async" src="images/ivy-tech-community-college-logo.png" alt="Ivy Tech Community College Logo" class="education-logo">
                     </div>
                     <div class="education-info">
                         <h2>Ivy Tech Community College</h2>
-                        <p>Associate of Science in Computer Science</p>
+                        <p>Associate of Science in Computer Science, Cloud &amp; Infrastructure</p>
                         <p>GPA: 3.6</p>
                         <p>Honors: Dean's List (Summer 2024)</p>
-                        <span class="education-date">Graduated: May 2025</span>
+                        <span class="education-date">Graduated: March 2025</span>
                     </div>
                 </div>
             </div>
@@ -490,6 +610,7 @@
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About</a></li>
+                        <li><a href="#experience">Experience</a></li>
                         <li><a href="#projects">Projects</a></li>
                         <li><a href="#certifications">Certifications</a></li>
                         <li><a href="#education">Education</a></li>
