@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serverless Text-to-Speech | Oladayo David Ayorinde</title>
+    <meta name="description" content="A serverless text-to-speech app on AWS using Amazon Polly, Lambda and S3, provisioned end to end with Terraform.">
+    <script src="../theme-init.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="../images/personal-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle">
+        <button id="theme-switch" type="button" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html"><span>David</span></a>
+            </div>
+            <nav id="site-nav">
+                <ul>
+                    <li><a href="../index.html#home">Home</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#projects" class="active">Projects</a></li>
+                    <li><a href="../index.html#certifications">Certifications</a></li>
+                    <li><a href="../index.html#education">Education</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="project-page">
+        <div class="container">
+            <a href="../index.html#projects" class="project-back"><i class="fas fa-arrow-left"></i> Back to projects</a>
+
+            <div class="project-hero">
+                <h1>Serverless Text-to-Speech</h1>
+                <p class="project-subtitle">A serverless app that turns text into speech with Amazon Polly. The whole stack is provisioned with Terraform, so it can be created and torn down with one command.</p>
+                <ul class="project-meta">
+                    <li>Mar 2025</li>
+                    <li>Solo project</li>
+                    <li>Cloud</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://d8oqlnxgo22k4.cloudfront.net/" class="btn btn-sm" target="_blank" rel="noopener"><i class="fas fa-link"></i> Live Demo</a>
+                    <a href="https://github.com/Dheyyu/Text-to-Speech-Application" class="btn btn-sm" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source Code</a>
+                    <a href="https://medium.com/@oladayodavid5/from-zero-to-serverless-building-a-text-to-speech-application-on-aws-with-terraform-f6daa6b2d337" class="btn btn-sm" target="_blank" rel="noopener"><i class="fab fa-medium"></i> Medium Article</a>
+                </div>
+            </div>
+
+
+            <div class="project-body">
+                <h2>What it does</h2>
+                <p>You enter text, pick a language and voice, and get back an MP3 you can play or download. It's one of my first projects built entirely with infrastructure as code.</p>
+                <h2>How it works</h2>
+                <ul>
+                    <li>A <strong>Lambda</strong> function written in Python receives the text as a JSON payload.</li>
+                    <li>It calls <strong>Amazon Polly</strong> to synthesize the speech.</li>
+                    <li>The MP3 is written to a <strong>private S3 bucket</strong>, and the function returns a <strong>pre-signed URL</strong>, so the audio is reachable for a limited time without making the bucket public.</li>
+                    <li>The front end is served through <strong>CloudFront</strong>, and <strong>CloudWatch</strong> collects the function's logs and errors.</li>
+                </ul>
+                <h2>Infrastructure as code</h2>
+                <p>Terraform provisions the S3 bucket, the IAM role with permissions for Lambda, S3 and Polly, and the Lambda function itself. Because nothing is created by hand, the whole environment can be built with <code>terraform apply</code> and removed with <code>terraform destroy</code>, which kept my AWS bill at zero between experiments.</p>
+                <h2>What I learned</h2>
+                <ul>
+                    <li>How Lambda, IAM and S3 fit together in a serverless app, and why the function's role should only allow what it needs.</li>
+                    <li>Pre-signed URLs are a simple way to share private files safely.</li>
+                    <li>Polly limits how much text it accepts per request (about 3,000 characters), so longer text would need to be split into chunks. That's the next improvement on my list.</li>
+                </ul>
+
+                <h2>Technologies</h2>
+                <div class="project-tech">
+                        <span>AWS</span>
+                        <span>Terraform</span>
+                        <span>Amazon Polly</span>
+                        <span>Lambda</span>
+                        <span>S3</span>
+                        <span>CloudFront</span>
+                        <span>IAM</span>
+                        <span>CloudWatch</span>
+                        <span>Python</span>
+                </div>
+            </div>
+
+            <a href="../index.html#projects" class="project-back project-back-bottom"><i class="fas fa-arrow-left"></i> Back to projects</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="../index.html"><span>David</span></a>
+                </div>
+                <div class="footer-nav">
+                    <ul>
+                        <li><a href="../index.html#home">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#experience">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#certifications">Certifications</a></li>
+                        <li><a href="../index.html#education">Education</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Dheyyu" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/david-ayorinde-421ba1236/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://medium.com/@oladayodavid5" class="social-icon" target="_blank" rel="noopener" aria-label="Medium"><i class="fab fa-medium"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Oladayo David Ayorinde🖤 All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../main.js"></script>
+</body>
+</html>

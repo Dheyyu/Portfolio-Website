@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V2X Agentic Project Management Tool | Oladayo David Ayorinde</title>
+    <meta name="description" content="Capstone project sponsored by V2X: an AI-assisted project management tool. I owned CI/CD, testing and monitoring for a 7-person team.">
+    <script src="../theme-init.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="../images/personal-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle">
+        <button id="theme-switch" type="button" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html"><span>David</span></a>
+            </div>
+            <nav id="site-nav">
+                <ul>
+                    <li><a href="../index.html#home">Home</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#projects" class="active">Projects</a></li>
+                    <li><a href="../index.html#certifications">Certifications</a></li>
+                    <li><a href="../index.html#education">Education</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="project-page">
+        <div class="container">
+            <a href="../index.html#projects" class="project-back"><i class="fas fa-arrow-left"></i> Back to projects</a>
+
+            <div class="project-hero">
+                <h1>V2X Agentic Project Management Tool</h1>
+                <p class="project-subtitle">An AI-assisted project management tool that turns meeting notes into a reviewed project backlog. I owned CI/CD, testing and monitoring for our 7-person team.</p>
+                <ul class="project-meta">
+                    <li>Aug 2026 – Present</li>
+                    <li>Capstone, sponsored by V2X</li>
+                    <li>7-person team, six 2-week sprints</li>
+                    <li>DevOps</li>
+                </ul>
+                <p class="project-note"><i class="fas fa-lock"></i> The repository is private and the app isn't deployed yet, so there's no public link.</p>
+            </div>
+
+            <div class="project-stats">
+                <div class="project-stat"><span class="project-stat-value">1,383</span><span class="project-stat-label">automated tests on every pull request</span></div>
+                <div class="project-stat"><span class="project-stat-value">200+</span><span class="project-stat-label">runs of the CI pipeline I built</span></div>
+                <div class="project-stat"><span class="project-stat-value">35</span><span class="project-stat-label">pull requests merged</span></div>
+                <div class="project-stat"><span class="project-stat-value">17</span><span class="project-stat-label">pull requests reviewed for teammates</span></div>
+            </div>
+
+            <div class="project-body">
+                <h2>The project</h2>
+                <p>After a planning meeting, someone has to turn the discussion into tickets by hand. It's slow, action items get lost, and rushed tickets are often just a title. An AI model can draft those tickets in seconds, but a team can't let a model change its plan on its own.</p>
+                <p>Our tool keeps the speed of AI drafting and puts a person in control. A team uploads its meeting notes, an AI agent drafts tasks with a type, description, acceptance criteria and dependencies, and a reviewer edits, approves or rejects every draft before anything reaches the backlog. Approved tasks can then be exported to GitHub.</p>
+                <h2>My role</h2>
+                <p>I owned the Testing &amp; Quality Assurance epic, which made me the team's CI/CD and quality person: I set up the test frameworks, built and maintained the pipeline, and added health checks and monitoring. I also built product features around the review step and AI quality.</p>
+                <h2>The CI/CD pipeline</h2>
+                <p>I built the pipeline in Sprint 3 with GitHub Actions. It runs on every pull request into <code>dev</code> and <code>prod</code>:</p>
+                <ul>
+                    <li><strong>Backend:</strong> installs dependencies with uv and runs about 1,100 pytest tests.</li>
+                    <li><strong>Frontend:</strong> ESLint and a production build.</li>
+                    <li><strong>End-to-end:</strong> about 270 Playwright browser tests against a production build, with a screenshot report uploaded when a test fails.</li>
+                    <li><strong>Smoke test:</strong> starts a real PostgreSQL database, runs the migrations, starts the backend and calls a readiness endpoint that checks each dependency.</li>
+                </ul>
+                <p>The jobs run in parallel, so one failure can't hide another. Branch rulesets require all checks plus an approving review before anything merges, and the deploy job only runs on a push to <code>prod</code> after every check passes.</p>
+                <h2>Monitoring</h2>
+                <p>I added structured JSON logging with a request ID on every response, shipped the logs to Loki with Grafana Alloy, and built a Grafana dashboard for errors, 5xx rate and latency. Docker Compose runs the whole stack with one command.</p>
+                <p>To test it, I stopped the database during logins. The dashboard showed the errors right away, while the health check still reported the server as up. That's why health checks alone aren't enough: they tell you a server is up, logs tell you whether it's working.</p>
+                <h2>Features I built</h2>
+                <ul>
+                    <li>Document upload and text extraction for PDF, text, Markdown and CSV files.</li>
+                    <li>The review endpoints: list, edit, approve and reject AI drafts. A decision is final, so a second attempt gets a clear error instead of silently changing it.</li>
+                    <li>Actionable AI task descriptions, flagged for more detail when a description only repeats the title.</li>
+                    <li>AI-suggested task dependencies, where impossible orders like two tasks waiting on each other are dropped before a reviewer sees them.</li>
+                </ul>
+                <h2>Challenges</h2>
+                <ul>
+                    <li><strong>Works on my machine.</strong> The smoke test passed on Windows but failed on GitHub's Linux runners. I traced it to Windows line endings in the shell script and fixed it for everyone with a <code>.gitattributes</code> rule.</li>
+                    <li><strong>Failures that weren't our code.</strong> End-to-end tests started failing on every pull request. I compared runner images between passing and failing runs, traced it to GitHub's runners being unable to reach Ubuntu's package mirrors, and told the team so nobody wasted time debugging their own work.</li>
+                    <li><strong>CI went dark.</strong> When the organization ran out of Actions minutes, I re-enabled the workflow once they reset, added a manual start button, fixed the tests that broke meanwhile, and ran end-to-end tests in parallel, cutting that job from about four minutes to two.</li>
+                    <li><strong>A migration conflict blocked everyone.</strong> Two features merged on the same day added database migrations from the same starting point. I added a merge migration the same day, without changing any tables.</li>
+                </ul>
+                <h2>What I learned</h2>
+                <ul>
+                    <li>Test the tests. I turned rules off on purpose to confirm the tests caught it. A test that can't fail proves nothing.</li>
+                    <li>Read the evidence before blaming the code.</li>
+                    <li>Check work against its acceptance criteria, not its label.</li>
+                    <li>Small pull requests with clear descriptions get reviewed faster and break less.</li>
+                </ul>
+
+                <h2>Technologies</h2>
+                <div class="project-tech">
+                        <span>GitHub Actions</span>
+                        <span>pytest</span>
+                        <span>Playwright</span>
+                        <span>Docker Compose</span>
+                        <span>PostgreSQL</span>
+                        <span>Grafana</span>
+                        <span>Loki</span>
+                        <span>Alloy</span>
+                        <span>Python</span>
+                        <span>FastAPI</span>
+                        <span>Next.js</span>
+                </div>
+            </div>
+
+            <a href="../index.html#projects" class="project-back project-back-bottom"><i class="fas fa-arrow-left"></i> Back to projects</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="../index.html"><span>David</span></a>
+                </div>
+                <div class="footer-nav">
+                    <ul>
+                        <li><a href="../index.html#home">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#experience">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#certifications">Certifications</a></li>
+                        <li><a href="../index.html#education">Education</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Dheyyu" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/david-ayorinde-421ba1236/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://medium.com/@oladayodavid5" class="social-icon" target="_blank" rel="noopener" aria-label="Medium"><i class="fab fa-medium"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Oladayo David Ayorinde🖤 All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../main.js"></script>
+</body>
+</html>

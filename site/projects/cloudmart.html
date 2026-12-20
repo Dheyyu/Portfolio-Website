@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudMart CI/CD Pipeline | Oladayo David Ayorinde</title>
+    <meta name="description" content="A CI/CD pipeline on AWS for CloudMart, a cloud-native e-commerce app, using CodeBuild, ECR and CodePipeline with a serverless backend.">
+    <script src="../theme-init.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="../images/personal-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle">
+        <button id="theme-switch" type="button" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html"><span>David</span></a>
+            </div>
+            <nav id="site-nav">
+                <ul>
+                    <li><a href="../index.html#home">Home</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#projects" class="active">Projects</a></li>
+                    <li><a href="../index.html#certifications">Certifications</a></li>
+                    <li><a href="../index.html#education">Education</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="project-page">
+        <div class="container">
+            <a href="../index.html#projects" class="project-back"><i class="fas fa-arrow-left"></i> Back to projects</a>
+
+            <div class="project-hero">
+                <h1>CloudMart CI/CD Pipeline</h1>
+                <p class="project-subtitle">An automated CI/CD pipeline on AWS for CloudMart, a cloud-native e-commerce app, with a serverless backend.</p>
+                <ul class="project-meta">
+                    <li>Mar 2025</li>
+                    <li>The Cloud Bootcamp: MultiCloud DevOps &amp; AI</li>
+                    <li>Cloud &amp; DevOps</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://github.com/Dheyyu/CloudMart" class="btn btn-sm" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source Code</a>
+                </div>
+            </div>
+
+
+            <div class="project-body">
+                <h2>What it does</h2>
+                <p>CloudMart is an e-commerce web app with a React front end, built during The Cloud Bootcamp's MultiCloud DevOps &amp; AI program. The goal was to automate everything between a code change and a running release, so nobody has to build or deploy by hand.</p>
+                <h2>How the pipeline works</h2>
+                <ul>
+                    <li>A code change triggers <strong>AWS CodePipeline</strong>.</li>
+                    <li><strong>CodeBuild</strong> builds the app into a Docker container image.</li>
+                    <li>The image is pushed to <strong>Amazon ECR</strong>.</li>
+                    <li>CodePipeline then deploys the new release automatically.</li>
+                </ul>
+                <h2>The backend</h2>
+                <p>The backend is serverless: <strong>Lambda</strong> functions behind <strong>API Gateway</strong>, with data stored in <strong>DynamoDB</strong>. There are no servers to patch for the API, and it scales with traffic.</p>
+                <h2>What I learned</h2>
+                <ul>
+                    <li>How a container-based pipeline fits together on AWS, from source to image registry to deployment.</li>
+                    <li>Why building the image once in CI and deploying that same image is more reliable than building on each server.</li>
+                </ul>
+
+                <h2>Technologies</h2>
+                <div class="project-tech">
+                        <span>AWS CodePipeline</span>
+                        <span>CodeBuild</span>
+                        <span>ECR</span>
+                        <span>Docker</span>
+                        <span>Lambda</span>
+                        <span>API Gateway</span>
+                        <span>DynamoDB</span>
+                        <span>React</span>
+                </div>
+            </div>
+
+            <a href="../index.html#projects" class="project-back project-back-bottom"><i class="fas fa-arrow-left"></i> Back to projects</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="../index.html"><span>David</span></a>
+                </div>
+                <div class="footer-nav">
+                    <ul>
+                        <li><a href="../index.html#home">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#experience">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#certifications">Certifications</a></li>
+                        <li><a href="../index.html#education">Education</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Dheyyu" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/david-ayorinde-421ba1236/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://medium.com/@oladayodavid5" class="social-icon" target="_blank" rel="noopener" aria-label="Medium"><i class="fab fa-medium"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Oladayo David Ayorinde🖤 All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../main.js"></script>
+</body>
+</html>

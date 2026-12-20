@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Website Infrastructure | Oladayo David Ayorinde</title>
+    <meta name="description" content="How I rebuilt my hand-built AWS portfolio site with Terraform and GitHub Actions: private storage, zero stored credentials and an approval gate for production.">
+    <script src="../theme-init.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="../images/personal-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle">
+        <button id="theme-switch" type="button" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html"><span>David</span></a>
+            </div>
+            <nav id="site-nav">
+                <ul>
+                    <li><a href="../index.html#home">Home</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../index.html#projects" class="active">Projects</a></li>
+                    <li><a href="../index.html#certifications">Certifications</a></li>
+                    <li><a href="../index.html#education">Education</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="project-page">
+        <div class="container">
+            <a href="../index.html#projects" class="project-back"><i class="fas fa-arrow-left"></i> Back to projects</a>
+
+            <div class="project-hero">
+                <h1>Portfolio Website Infrastructure</h1>
+                <p class="project-subtitle">I rebuilt the AWS setup behind this site so every piece is code, nothing is stored as a secret, and nothing changes in production without my approval.</p>
+                <ul class="project-meta">
+                    <li>Nov 2026 – Dec 2026</li>
+                    <li>Solo project</li>
+                    <li>Cloud &amp; DevOps</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://github.com/Dheyyu/Portfolio-Website" class="btn btn-sm" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source Code</a>
+                    <a href="https://oladayoayorinde.com/" class="btn btn-sm" target="_blank" rel="noopener"><i class="fas fa-link"></i> Live Site</a>
+                </div>
+            </div>
+
+            <div class="project-stats">
+                <div class="project-stat"><span class="project-stat-value">14</span><span class="project-stat-label">AWS resources imported into Terraform, zero downtime</span></div>
+                <div class="project-stat"><span class="project-stat-value">F → A+</span><span class="project-stat-label">security headers grade</span></div>
+                <div class="project-stat"><span class="project-stat-value">0</span><span class="project-stat-label">stored AWS credentials in CI</span></div>
+                <div class="project-stat"><span class="project-stat-value">~$0.60</span><span class="project-stat-label">running cost per month</span></div>
+            </div>
+
+            <div class="project-body">
+                <h2>The problem</h2>
+                <p>I built the first version of this site by clicking through the AWS console. It worked, but it had the problems most hand-built setups have:</p>
+                <ul>
+                    <li>The S3 bucket was publicly readable, so anyone could bypass CloudFront and read it directly.</li>
+                    <li>Deploys were manual uploads, using long-lived access keys on my laptop.</li>
+                    <li>Nothing was written down. The live site had drifted from the repository, and rebuilding it would have meant remembering every console click.</li>
+                </ul>
+                <p>I wanted to run it the way a production system is run, without taking the site down to do it.</p>
+                <h2>Architecture</h2>
+                <figure class="project-figure">
+                    <img src="../images/portfolio-architecture.svg" alt="Architecture diagram: Route 53 to CloudFront to a private S3 bucket" loading="lazy" decoding="async">
+                    <figcaption>Route 53 points the domain at CloudFront, which serves the site over HTTPS and reads the private bucket through Origin Access Control.</figcaption>
+                </figure>
+                <ul>
+                    <li><strong>S3</strong> stores the site files. The bucket is private: Block Public Access is on and the bucket policy only allows my CloudFront distribution, scoped by its ARN.</li>
+                    <li><strong>CloudFront</strong> serves the site over HTTPS (TLS 1.2+) and signs every request to S3 with <strong>Origin Access Control</strong>.</li>
+                    <li>A <strong>response headers policy</strong> adds HSTS, a Content-Security-Policy, X-Frame-Options and the other standard headers. The site went from an F to an A+ on securityheaders.com.</li>
+                    <li><strong>ACM</strong> provides the certificate and <strong>Route 53</strong> handles DNS. Every one of these resources is defined in Terraform.</li>
+                </ul>
+                <h2>CI/CD</h2>
+                <figure class="project-figure">
+                    <img src="../images/portfolio-cicd.svg" alt="CI/CD diagram: checks and a plan on every pull request, automatic site deploys, and approval-gated infrastructure changes" loading="lazy" decoding="async">
+                    <figcaption>Every change goes through a pull request. Site changes deploy on merge; infrastructure changes wait for my approval.</figcaption>
+                </figure>
+                <ul>
+                    <li>Every pull request runs Terraform fmt, validate and tflint, plus HTML validation and a link check.</li>
+                    <li>A read-only IAM role runs <code>terraform plan</code> and posts the result as a comment on the pull request, so I review exactly what will change.</li>
+                    <li>When site files change, merging deploys them to S3 and clears the CloudFront cache, in about 16 seconds.</li>
+                    <li>When infrastructure changes, the workflow plans again on <code>main</code>, saves the plan and pauses for my approval in a GitHub <em>production</em> environment. Only then does a separate role apply that saved plan.</li>
+                    <li><code>main</code> is protected: changes only land through a pull request with green checks, including mine.</li>
+                </ul>
+                <h2>Key decisions</h2>
+                <ul>
+                    <li><strong>Import, don't rebuild.</strong> I brought the existing resources under Terraform with <code>import</code> blocks and kept adjusting the code until <code>terraform plan</code> showed zero changes. Rebuilding from scratch would have meant downtime and a new certificate.</li>
+                    <li><strong>No stored credentials.</strong> GitHub Actions authenticates with OIDC. Each run gets short-lived credentials for one IAM role, and each role trusts only one GitHub context: the deploy role trusts <code>main</code>, the plan role trusts pull requests, and the apply role trusts only the approved production environment.</li>
+                    <li><strong>Least privilege per job.</strong> The apply role can update the site's resources, but it cannot delete the bucket, create or delete distributions, request certificates or touch IAM.</li>
+                    <li><strong>The pipeline can't change its own permissions.</strong> The CI roles live in a separate Terraform root that I apply by hand. If they lived where CI applies, an approved pull request could quietly give CI more access.</li>
+                    <li><strong>You approve the plan you read.</strong> The apply job uses the plan saved before approval. If anything changed in between, Terraform refuses to apply the stale plan.</li>
+                    <li><strong>Expand, then contract.</strong> To move CloudFront from public bucket access to OAC without downtime, I added OAC access first, confirmed it worked, and only then closed public access.</li>
+                </ul>
+                <h2>Challenges</h2>
+                <ul>
+                    <li><strong>The plan job failed with Access Denied on the state lock.</strong> I had given the plan role permission to create and delete the lock file, but S3's native locking also reads it before releasing it. I added the missing read permission and released the stuck lock with <code>terraform force-unlock</code>.</li>
+                    <li><strong>An error message printed my AWS account ID in a public log.</strong> I turned on account ID masking in the credentials step and now redact it from plan output before posting it to pull requests.</li>
+                    <li><strong>The approval button didn't appear on the first gated run.</strong> The environment had been edited while the run was waiting. Cancelling and re-running the workflow picked up the new rules.</li>
+                </ul>
+                <h2>What I learned</h2>
+                <ul>
+                    <li>Least privilege is iterative. You start tight, read the exact error, and add only the permission that's missing.</li>
+                    <li>Separating who can plan, who can apply and who can change permissions matters more than any single tool.</li>
+                    <li>Writing the infrastructure down as code is what makes it safe to change.</li>
+                </ul>
+
+                <h2>Technologies</h2>
+                <div class="project-tech">
+                        <span>Terraform</span>
+                        <span>AWS</span>
+                        <span>S3</span>
+                        <span>CloudFront</span>
+                        <span>ACM</span>
+                        <span>Route 53</span>
+                        <span>IAM</span>
+                        <span>GitHub Actions</span>
+                        <span>OIDC</span>
+                        <span>tflint</span>
+                        <span>html-validate</span>
+                </div>
+            </div>
+
+            <a href="../index.html#projects" class="project-back project-back-bottom"><i class="fas fa-arrow-left"></i> Back to projects</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="../index.html"><span>David</span></a>
+                </div>
+                <div class="footer-nav">
+                    <ul>
+                        <li><a href="../index.html#home">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#experience">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#certifications">Certifications</a></li>
+                        <li><a href="../index.html#education">Education</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Dheyyu" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/david-ayorinde-421ba1236/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://medium.com/@oladayodavid5" class="social-icon" target="_blank" rel="noopener" aria-label="Medium"><i class="fab fa-medium"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Oladayo David Ayorinde🖤 All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../main.js"></script>
+</body>
+</html>

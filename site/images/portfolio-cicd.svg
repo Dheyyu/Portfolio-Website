@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Inter, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t">
+  <title id="t">CI/CD: pull requests run checks and a read-only Terraform plan; after merge, site changes deploy automatically and infrastructure changes wait for manual approval before the saved plan is applied</title>
+  <rect width="900" height="330" rx="12" fill="#f8f9fa"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#495057"/></marker></defs>
+  <text x="30" y="36" font-weight="700" fill="#212529">Pull request</text>
+  <text x="135" y="192" font-weight="700" fill="#212529">Merge to main</text>
+  <g stroke="#495057" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M210 90H258"/><path d="M480 90H528"/>
+    <path d="M640 120V150Q640 160 630 160H130Q120 160 120 170V208"/>
+    <path d="M210 245H258"/><path d="M210 260Q230 260 230 290H258" />
+    <path d="M480 290H528"/><path d="M710 290H738"/>
+  </g>
+  <g stroke="#212529" stroke-width="2" fill="#fff">
+    <rect x="30" y="60" width="180" height="60" rx="8"/>
+    <rect x="260" y="55" width="220" height="70" rx="8"/>
+    <rect x="530" y="55" width="220" height="65" rx="8"/>
+    <rect x="30" y="210" width="180" height="60" rx="8"/>
+    <rect x="260" y="220" width="220" height="45" rx="8" fill="#e7f7fb" stroke="#0096b4"/>
+    <rect x="260" y="270" width="220" height="45" rx="8"/>
+    <rect x="530" y="265" width="180" height="50" rx="25" fill="#fff4f3" stroke="#df3428"/>
+    <rect x="740" y="270" width="140" height="45" rx="8" fill="#e7f7fb" stroke="#0096b4"/>
+  </g>
+  <g fill="#212529" text-anchor="middle">
+    <text x="120" y="88" font-weight="600">Open a PR</text><text x="120" y="106" font-size="12" fill="#495057">branch protection on main</text>
+    <text x="370" y="80" font-weight="600">Checks</text>
+    <text x="370" y="98" font-size="12" fill="#495057">Terraform fmt, validate, tflint</text>
+    <text x="370" y="114" font-size="12" fill="#495057">HTML validation, link check</text>
+    <text x="640" y="80" font-weight="600">terraform plan</text>
+    <text x="640" y="98" font-size="12" fill="#495057">read-only role</text>
+    <text x="640" y="113" font-size="12" fill="#495057">posted as a PR comment</text>
+    <text x="120" y="238" font-weight="600">Merged</text><text x="120" y="256" font-size="12" fill="#495057">OIDC, no stored keys</text>
+    <text x="370" y="240" font-weight="600">site/ changed</text><text x="370" y="256" font-size="12" fill="#495057">sync to S3 + invalidate cache</text>
+    <text x="370" y="290" font-weight="600">infra/site changed</text><text x="370" y="306" font-size="12" fill="#495057">plan again, save the plan</text>
+    <text x="620" y="288" font-weight="600">Manual approval</text><text x="620" y="304" font-size="12" fill="#495057">production environment</text>
+    <text x="810" y="290" font-weight="600">Apply</text><text x="810" y="306" font-size="12" fill="#495057">the saved plan</text>
+  </g>
+</svg>

@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Validate HTML
-        run: npx --yes html-validate@9 site/index.html
+        run: npx --yes html-validate@9 "site/**/*.html"
 
       - name: Check local links and assets
         uses: lycheeverse/lychee-action@v2

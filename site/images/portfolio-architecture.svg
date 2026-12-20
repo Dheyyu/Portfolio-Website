@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" font-family="Inter, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t">
+  <title id="t">Architecture: visitors reach Route 53, then CloudFront with an ACM certificate, which reads a private S3 bucket through Origin Access Control</title>
+  <rect width="900" height="260" rx="12" fill="#f8f9fa"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#495057"/></marker></defs>
+  <g stroke="#495057" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M150 100H198"/><path d="M340 100H398"/><path d="M620 100H708"/>
+    <path d="M270 190H370Q385 190 385 175V135Q385 120 398 120" stroke-dasharray="6 5"/>
+  </g>
+  <g stroke="#212529" stroke-width="2">
+    <rect x="30" y="75" width="120" height="50" rx="25" fill="#fff"/>
+    <rect x="200" y="70" width="140" height="60" rx="8" fill="#fff"/>
+    <rect x="130" y="165" width="140" height="50" rx="8" fill="#fff"/>
+    <rect x="400" y="60" width="220" height="80" rx="8" fill="#e7f7fb" stroke="#0096b4"/>
+    <path d="M710 70Q710 58 790 58Q870 58 870 70V130Q870 142 790 142Q710 142 710 130Z" fill="#fff4f3" stroke="#df3428"/>
+    <path d="M710 70Q710 82 790 82Q870 82 870 70" fill="none" stroke="#df3428"/>
+  </g>
+  <g fill="#212529" text-anchor="middle">
+    <text x="90" y="105">Visitor</text>
+    <text x="270" y="96">Route 53</text><text x="270" y="116" font-size="13" fill="#495057">DNS</text>
+    <text x="200" y="195">ACM certificate</text>
+    <text x="510" y="88" font-weight="600">CloudFront</text>
+    <text x="510" y="108" font-size="13" fill="#495057">CDN + HTTPS (TLS 1.2+)</text>
+    <text x="510" y="126" font-size="13" fill="#495057">security headers policy</text>
+    <text x="790" y="108" font-weight="600">S3 bucket</text>
+    <text x="790" y="126" font-size="13" fill="#495057">private</text>
+    <text x="664" y="90" font-size="12" fill="#495057">signed</text>
+    <text x="664" y="124" font-size="12" fill="#495057">requests (OAC)</text>
+  </g>
+  <text x="450" y="245" text-anchor="middle" font-size="13" fill="#6c757d">Every resource is defined in Terraform. Block Public Access is on; the bucket policy only allows this CloudFront distribution.</text>
+</svg>

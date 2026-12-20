@@ -1,176 +1,203 @@
 // Wait for the DOM to load
 document.addEventListener('DOMContentLoaded', function() {
-    // Theme Toggle Functionality
     initThemeToggle();
-    
-    // Mobile Navigation Menu
     initMobileNav();
-    
-    // Scroll Animation
     initScrollAnimation();
-    
-    // Project Filtering
-    initProjectFilter();
-    
-    // Active Navigation Link
+    initProjects();
     initActiveNavLink();
-    
-    // Form Submission
     initContactForm();
 });
 
+// True when the visitor has asked their OS for less motion
+function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 // Theme Toggle
+// theme-init.js already applied the saved or system theme in <head>, before
+// the page was drawn. This only handles clicks on the toggle.
 function initThemeToggle() {
     const themeSwitch = document.getElementById('theme-switch');
-    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    // Check for saved theme preference or use the system preference
-    const currentTheme = localStorage.getItem('theme') || 
-                        (prefersDarkScheme.matches ? 'dark' : 'light');
-    
-    // Set the initial theme
-    if (currentTheme === 'dark') {
-        document.body.setAttribute('data-theme', 'dark');
-    } else {
-        document.body.removeAttribute('data-theme');
-    }
-    
-    // Toggle theme on button click
+    const root = document.documentElement;
+
     themeSwitch.addEventListener('click', function() {
-        let theme;
-        
-        if (document.body.getAttribute('data-theme') === 'dark') {
-            document.body.removeAttribute('data-theme');
-            theme = 'light';
+        const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+
+        if (theme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
         } else {
-            document.body.setAttribute('data-theme', 'dark');
-            theme = 'dark';
+            root.removeAttribute('data-theme');
         }
-        
-        // Save the preference
-        localStorage.setItem('theme', theme);
-        
-        // Add ripple effect on click
+
+        try {
+            localStorage.setItem('theme', theme);
+        } catch (e) {
+            // Storage blocked: the theme still changes, it just isn't remembered
+        }
+
         addRippleEffect(themeSwitch);
     });
 }
 
 // Mobile Navigation Menu
 function initMobileNav() {
-    const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+    const toggle = document.querySelector('.mobile-nav-toggle');
     const nav = document.querySelector('nav');
-    const navItems = document.querySelectorAll('nav ul li a');
-    
-    mobileNavToggle.addEventListener('click', function() {
-        nav.classList.toggle('active');
-        
-        if (nav.classList.contains('active')) {
-            mobileNavToggle.innerHTML = '<i class="fas fa-times"></i>';
-        } else {
-            mobileNavToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    const icon = toggle.querySelector('i');
+
+    function setOpen(open) {
+        nav.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+    }
+
+    toggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        setOpen(!nav.classList.contains('active'));
+    });
+
+    // Close after choosing a link, tapping outside the menu, or pressing Escape
+    nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (nav.classList.contains('active') && !nav.contains(e.target)) {
+            setOpen(false);
         }
     });
-    
-    // Close menu when clicking on a nav item
-    navItems.forEach(item => {
-        item.addEventListener('click', function() {
-            if (nav.classList.contains('active')) {
-                nav.classList.remove('active');
-                mobileNavToggle.innerHTML = '<i class="fas fa-bars"></i>';
-            }
-        });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && nav.classList.contains('active')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+
+    // If the window grows to desktop width while the menu is open, reset it
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', e => {
+        if (e.matches) setOpen(false);
     });
 }
 
 // Scroll Animation
+// IntersectionObserver lets the browser tell us when an element comes into
+// view, instead of measuring every element on every scroll event.
 function initScrollAnimation() {
-    const animatedElements = document.querySelectorAll('.animate-on-scroll');
-    
-    // Initial check for elements in viewport
-    checkElementsInViewport();
-    
-    // Check on scroll
-    window.addEventListener('scroll', function() {
-        checkElementsInViewport();
-    });
-    
-    function checkElementsInViewport() {
-        animatedElements.forEach(el => {
-            const elementTop = el.getBoundingClientRect().top;
-            const elementVisible = 150;
-            
-            if (elementTop < window.innerHeight - elementVisible) {
-                el.classList.add('animate');
+    const elements = document.querySelectorAll('.animate-on-scroll');
+
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('animate'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate');
+                observer.unobserve(entry.target);
             }
         });
-    }
+    }, { rootMargin: '0px 0px -10% 0px' });
+
+    elements.forEach(el => observer.observe(el));
 }
 
-// Project Filtering
-function initProjectFilter() {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // Remove active class from all buttons
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            
-            // Add active class to clicked button
-            this.classList.add('active');
-            
-            const filter = this.getAttribute('data-filter');
-            
-            // Show/hide projects based on filter
-            projectCards.forEach(card => {
-                const categories = card.getAttribute('data-category')?.split(/\s+/) || [];
-                const isVisible = filter === 'all' || categories.includes(filter);
+// Project Filtering + Show More
+// Cards show in HTML order. Only the first PROJECTS_SHOWN cards that match the
+// active filter are visible until "Show more" is clicked. Add new projects to
+// index.html and this keeps working with no changes here.
+const PROJECTS_SHOWN = 3;
 
-                if (isVisible) {
-                    card.style.display = 'block';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 100);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 300);
-                }
+function initProjects() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = Array.from(document.querySelectorAll('.project-card'));
+    const toggle = document.getElementById('projects-toggle');
+
+    // Project detail pages share this script but have no project grid
+    if (!toggle) return;
+
+    let filter = 'all';
+    let expanded = false;
+
+    function render(fadeIn) {
+        let matchCount = 0;
+
+        projectCards.forEach(card => {
+            const categories = card.getAttribute('data-category')?.split(/\s+/) || [];
+            const matches = filter === 'all' || categories.includes(filter);
+            if (matches) matchCount++;
+
+            const visible = matches && (expanded || matchCount <= PROJECTS_SHOWN);
+            card.style.display = visible ? '' : 'none';
+
+            // Fade the cards in after a filter change or "Show more"
+            if (visible && fadeIn && !prefersReducedMotion()) {
+                card.classList.remove('animate');
+                void card.offsetWidth; // restart the transition
+                card.classList.add('animate');
+            }
+        });
+
+        const hiddenCount = matchCount - PROJECTS_SHOWN;
+        toggle.hidden = hiddenCount <= 0;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.textContent = expanded ? 'Show fewer projects' : `Show more projects (${hiddenCount})`;
+    }
+
+    filterButtons.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+
+        button.addEventListener('click', function() {
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-pressed', 'false');
             });
-            
-            // Add ripple effect on click
+            this.classList.add('active');
+            this.setAttribute('aria-pressed', 'true');
+
+            filter = this.getAttribute('data-filter');
+            expanded = false;
+            render(true);
+
             addRippleEffect(this);
         });
     });
+
+    toggle.addEventListener('click', function() {
+        expanded = !expanded;
+        render(true);
+
+        // When collapsing, bring the projects back into view instead of leaving the user lower down the page
+        if (!expanded) {
+            document.getElementById('projects').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+    });
+
+    render(false);
 }
 
 // Active Navigation Link
+// Highlights the nav link for the section in the middle of the screen.
 function initActiveNavLink() {
-    const sections = document.querySelectorAll('section');
+    const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('nav ul li a');
-    
-    window.addEventListener('scroll', function() {
-        let current = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 100;
-            const sectionHeight = section.clientHeight;
-            
-            if (pageYOffset >= sectionTop) {
-                current = section.getAttribute('id');
-            }
+
+    // Only the home page has sections to track
+    if (sections.length === 0 || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
         });
-        
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
-    });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sections.forEach(section => observer.observe(section));
 }
 
 // Contact Form Handling
@@ -252,7 +279,8 @@ function addRippleEffect(element) {
 window.addEventListener('load', function() {
     const highlightSpan = document.querySelector('.hero-content h1 .highlight');
     
-    if (highlightSpan) {
+    // Skip the typing effect for visitors who turn animations off
+    if (highlightSpan && !prefersReducedMotion()) {
         const highlightText = highlightSpan.textContent;
         const originalText = highlightText;
         
@@ -289,13 +317,19 @@ window.addEventListener('load', function() {
 });
 
 // Parallax Effect for Tech Stack
-window.addEventListener('mousemove', function(e) {
-    const techStack = document.querySelector('.tech-stack');
-    
-    if (techStack) {
-        const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-        const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-        
-        techStack.style.transform = `perspective(800px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-    }
-});
+// Only on devices with a mouse, and at most once per frame
+const techStack = document.querySelector('.tech-stack');
+
+if (techStack && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
+    let frame = null;
+
+    window.addEventListener('mousemove', function(e) {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            const xAxis = (window.innerWidth / 2 - e.clientX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.clientY) / 25;
+            techStack.style.transform = `perspective(800px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            frame = null;
+        });
+    });
+}
